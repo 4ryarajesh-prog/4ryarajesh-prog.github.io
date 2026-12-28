@@ -1,0 +1,7 @@
+variable,definition,unit,source_candidate,status
+ district_id,Harmonized district identifier,code,Census of India,proposed
+ year,Observation year,year,RBI,proposed
+ branches,Commercial bank branches,count,RBI,proposed
+ population,District population,persons,Census of India,proposed
+ branch_density,Branches per 100000 residents,ratio,Derived,proposed
+ credit,Outstanding bank credit,nominal INR,RBI,proposed
