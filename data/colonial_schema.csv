@@ -1,0 +1,13 @@
+variable,definition,unit,source_candidate,status
+district_id,Harmonized 1991 district identifier,code,Census of India,proposed
+landlord_share,Share of district area or revenue under landlord settlement,0 to 1,Banerjee and Iyer 2005 replication files,proposed
+british_date,Year the district came under British revenue control,year,Banerjee and Iyer 2005; Iyer 2010,proposed
+princely_state,Former princely state indicator,0 or 1,Iyer 2010,proposed
+land_gini,Gini coefficient of operational landholdings,0 to 1,Agricultural Census of India,proposed
+rural_credit_pc,Rural bank credit per rural resident,nominal INR,RBI Basic Statistical Returns,proposed
+land_reform,State land reform legislation index,count,To be selected,proposed
+rainfall_mean,Long-run mean annual rainfall,mm,To be selected,proposed
+soil_type,Dominant soil class,category,To be selected,proposed
+coastal,District touches the coast,0 or 1,Derived from boundaries,proposed
+latitude,Centroid latitude,degrees,Derived from boundaries,proposed
+longitude,Centroid longitude,degrees,Derived from boundaries,proposed

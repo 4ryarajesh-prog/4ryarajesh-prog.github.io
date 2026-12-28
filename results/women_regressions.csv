@@ -1,0 +1,16 @@
+"model","outcome","term","estimate","se_hc1","ci_low","ci_high","n","r2"
+"(1) Accounts only","lfp_female_pct","(Intercept)",39.582,4.589,30.493,48.671,118,0.091
+"(1) Accounts only","lfp_female_pct","account_female_pct",0.162,0.054,0.055,0.269,118,0.091
+"(2) Income, quadratic","lfp_female_pct","(Intercept)",45.088,1.883,41.358,48.818,118,0.166
+"(2) Income, quadratic","lfp_female_pct","lgc",2.506,1.091,0.345,4.667,118,0.166
+"(2) Income, quadratic","lfp_female_pct","I(lgc^2)",4.97,0.89,3.206,6.733,118,0.166
+"(3) Accounts and income","lfp_female_pct","(Intercept)",25.579,6.106,13.482,37.675,118,0.276
+"(3) Accounts and income","lfp_female_pct","account_female_pct",0.304,0.087,0.132,0.476,118,0.276
+"(3) Accounts and income","lfp_female_pct","lgc",-3.977,1.976,-7.892,-0.063,118,0.276
+"(3) Accounts and income","lfp_female_pct","I(lgc^2)",3.86,0.811,2.252,5.467,118,0.276
+"(4) Gender gap in accounts","lfp_female_pct","(Intercept)",48.867,2.035,44.835,52.898,118,0.233
+"(4) Gender gap in accounts","lfp_female_pct","gap",-0.602,0.238,-1.073,-0.131,118,0.233
+"(4) Gender gap in accounts","lfp_female_pct","lgc",0.189,1.339,-2.463,2.842,118,0.233
+"(4) Gender gap in accounts","lfp_female_pct","I(lgc^2)",4.727,0.868,3.007,6.446,118,0.233
+"(5) Gap on income","gap","(Intercept)",5.824,0.577,4.682,6.967,118,0.285
+"(5) Gap on income","gap","lgc",-3.704,0.474,-4.643,-2.765,118,0.285

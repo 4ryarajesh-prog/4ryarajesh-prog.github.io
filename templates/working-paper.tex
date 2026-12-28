@@ -1,0 +1,42 @@
+% Working paper template. All bracketed text is placeholder text.
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,setspace}
+\usepackage[hidelinks]{hyperref}
+\title{[Title: state the question, not the method]}
+\author{[Name]\thanks{[Affiliation, contact, acknowledgements. State funding and conflicts of interest.]}}
+\date{[Date]. Preliminary. Please do not cite without permission.}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent [Question. Setting and data. Design. Main estimate with its uncertainty. What it does not show. 150 words.]
+\end{abstract}
+\onehalfspacing
+\section{Introduction}
+[The question and why the answer is not obvious. What is found. How it differs from the closest two papers.]
+\section{Historical background}
+[Institutions, dates and actors. Cite primary sources where possible.]
+\section{Data}
+[For each source: producer, version, coverage, unit, transformations, known breaks. Report the number of observations lost at each step.]
+\section{Empirical design}
+\begin{equation}
+y_{dt} = \beta D_{dt} + X_{dt}'\gamma + \alpha_d + \lambda_t + \varepsilon_{dt}
+\end{equation}
+[State the estimand. State the identifying assumption in words. Explain why it might fail.]
+\section{Results}
+\begin{table}[ht]\centering
+\caption{[Main results]}
+\begin{tabular}{lcc}\toprule
+ & (1) & (2) \\ \midrule
+{}[Variable] & [estimate] & [estimate] \\
+ & ([s.e.]) & ([s.e.]) \\
+Observations & [N] & [N] \\ \bottomrule
+\end{tabular}
+\end{table}
+\section{Threats and robustness}
+[Pre-trends, placebo tests, alternative samples, alternative standard errors. Report every specification that was run.]
+\section{Conclusion}
+[What was learned, for which population, and what evidence would change the conclusion.]
+\section*{Data and code availability}
+[Repository, commit, software versions, run time.]
+\end{document}

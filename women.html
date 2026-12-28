@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Women and Economic Agency | Arya Rajesh</title>
+<meta name="description" content="Cross-country associations between account ownership, female labor force participation and income, with sensitivity checks.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="sitenav" aria-label="Site"><a href="index.html">A. Rajesh / Field notes</a><div class="navlinks"><a href="research.html">Research</a><a href="data.html">Data</a><a href="library.html">Library</a><a href="lab.html">Models</a><a href="replication.html">Replication</a><a href="agenda.html">Agenda</a></div></nav>
+<nav class="subnav" aria-label="Research projects"><a href="great-divergence.html">Great Divergence</a><a href="atlas.html">Banking Atlas</a><a href="women.html" aria-current="page">Women and Agency</a><a href="colonial.html">Colonial Institutions</a><a href="econometrics.html">Econometrics Lab</a><a href="identification.html">Identification Lab</a><a href="findex.html">Findex Explorer</a><a href="india.html">Money in India</a></nav>
+<main id="main">
+<div class="labhead"><p class="small">Project 03 / Gender and development</p><h1>Women and economic <em>agency.</em></h1><p class="intro">Do women work more where they have bank accounts? The simple cross-country answer looks like yes. It does not survive a basic robustness check, and that is the main lesson of this page.</p></div>
+<noscript><p class="note">The charts need JavaScript. Every dataset and result is also available as a CSV on the <a href="data.html">data page</a>.</p></noscript><p class="status done">Completed descriptive analysis</p>
+<section class="panel" aria-labelledby="w1"><h3 id="w1">Explore the cross-section, 2021</h3>
+<div class="controls"><label>Horizontal axis<select id="xv"><option value="account_female_pct">Women with an account (%)</option><option value="gap">Gender gap in accounts (points)</option><option value="gdp_pc_ppp_2021usd">GDP per capita (PPP, log scale)</option></select></label>
+<label>Vertical axis<select id="yv"><option value="lfp_female_pct">Female labor force participation (%)</option><option value="gap">Gender gap in accounts (points)</option></select></label>
+<label>Countries<select id="sv"><option value="all">All with data</option><option value="ex">Excluding Middle East, North Africa and South Asia</option></select></label></div>
+<figure><div id="sc"></div><p id="fit" aria-live="polite" style="font:14px system-ui"></p><figcaption>One dot per country. Sources: Global Findex 2021 (accounts), modeled ILO estimates (participation), World Bank (income), all via World Development Indicators. The gap is men minus women.</figcaption></figure></section>
+<div class="sectionhead"><h2>Regression results</h2><span class="small">Computed in R, HC1 standard errors</span></div>
+<div id="reg"></div>
+<p class="note">With all 118 countries, a 10 point larger gender gap in accounts goes with 6.0 points lower female participation, holding a quadratic in log income fixed. Drop the 16 countries in the Middle East, North Africa and South Asia and the coefficient falls from -0.602 to -0.075, with a confidence interval from -0.576 to 0.426. The association is a regional contrast. It is not a general relationship.</p>
+<div id="sens"></div>
+<div class="grid"><div><h4>The U-shape</h4><p>Participation is lowest at middle incomes, consistent with the pattern Goldin (1994) describes over the course of development. In one cross-section this compares different countries. It does not follow any country over time.</p></div>
+<div><h4>Why it is not causal</h4><p>Norms, labor demand and policy shape both accounts and work. Paid work can also lead to an account, which reverses the arrow. Field and co-authors (2021) randomize women's control over their wages in India, which is the kind of design this question needs.</p></div></div>
+<section class="panel" aria-labelledby="w2"><h3 id="w2">India: accounts rose, work did not follow at first</h3><figure><div id="ind"></div><figcaption>Women's account ownership went from 26 percent in 2011 to 78 percent in 2021. Over the same decade, estimated participation stayed near 27 to 28 percent. It rose to 32 percent by 2024. Survey changes in India affect how women's unpaid and family work is counted, so part of the recent rise may be measurement.</figcaption></figure></section>
+<div class="sectionhead"><h2>Method, provenance, limitations</h2><span class="small">Documentation</span></div>
+<details open><summary>Method</summary><p>Ordinary least squares on one cross-section. The five specifications are in the script. All five are reported, whatever their results. Income enters as the log of GDP per capita, centered at the sample mean, with a squared term. Venezuela (no income figure) and Kosovo (no participation figure) drop out, leaving 118 of 120 countries.</p></details>
+<details><summary>Data provenance</summary><p>World Bank indicators FX.OWN.TOTL.FE.ZS, FX.OWN.TOTL.MA.ZS, SL.TLF.CACT.FE.ZS and NY.GDP.PCAP.PP.KD, year 2021, licensed CC BY 4.0. Stored to two decimals for accounts and to the dollar for income. <a href="scripts/00-refresh-worldbank.R" download>This script</a> downloads the current values and reports any revision. See the <a href="data/PROVENANCE.md">provenance file</a>.</p></details>
+<details><summary>Limitations</summary><ul><li>Participation is a modeled estimate and is itself partly predicted from income, so regressing it on income is partly circular.</li><li>Account ownership does not measure control over money.</li><li>Countries count equally, whatever their population.</li><li>The regional exclusion was chosen after seeing which countries sit far from the curve. It is a diagnostic, not a pre-specified test.</li></ul></details>
+<details><summary>Reproduce</summary><p><a href="scripts/03-women-agency.R" download>R script</a> · <a href="data/wdi_crosssection_2021.csv" download>Dataset</a> · <a href="results/women_regressions.csv" download>All coefficients</a> · <a href="results/women_region_sensitivity.csv" download>Regional sensitivity</a> · <a href="results/women_leave_one_out.csv" download>Leave-one-out range</a></p></details>
+</main>
+<footer>Arya Rajesh · Research portfolio · Status labels: completed descriptive analysis, simulation, proposal, resource</footer>
+<script src="assets/charts.js"></script>
+<script src="assets/econ.js"></script>
+<script>
+(async () => { try {
+const $ = id => document.getElementById(id), [D, Q, Z, W] = await Promise.all(['data/wdi_crosssection_2021.csv', 'results/women_regressions.csv', 'results/women_region_sensitivity.csv', 'data/wdi_india_series.csv'].map(Charts.load));
+const MENA = ['DZA', 'EGY', 'IRN', 'IRQ', 'JOR', 'LBN', 'MAR', 'TUN', 'SAU', 'ARE', 'PSE']; D.forEach(d => d.gap = d.account_male_pct - d.account_female_pct);
+const LAB = { account_female_pct: 'Women with an account (%)', gap: 'Gender gap in accounts (points)', gdp_pc_ppp_2021usd: 'GDP per capita (PPP $)', lfp_female_pct: 'Female participation (%)' };
+function draw() { const xk = $('xv').value, yk = $('yv').value, log = xk === 'gdp_pc_ppp_2021usd', tr = log ? Math.log : v => v;
+  const d = D.filter(r => r[xk] != null && r[yk] != null && ($('sv').value === 'all' || (!r.south_asia && !MENA.includes(r.iso3))));
+  if (xk === yk) { $('sc').innerHTML = '<p>Choose two different variables.</p>'; if ($('sc')._ro) $('sc')._ro.disconnect(); $('fit').textContent = ''; return; }
+  const xs = d.map(r => tr(r[xk])), m = Econ.mean(xs), quad = log && yk === 'lfp_female_pct', f = Econ.ols(xs.map(x => quad ? [1, x - m, (x - m) ** 2] : [1, x]), d.map(r => r[yk]));
+  const lo = Math.min(...xs), hi = Math.max(...xs), curve = Array.from({ length: 41 }, (_, i) => { const x = lo + (hi - lo) * i / 40; return [log ? Math.exp(x) : x, quad ? f.b[0] + f.b[1] * (x - m) + f.b[2] * (x - m) ** 2 : f.b[0] + f.b[1] * x]; });
+  Charts.scatter($('sc'), { logx: log, xlab: LAB[xk], ylab: LAB[yk], xfmt: log ? v => '$' + Math.round(v).toLocaleString('en-US') : undefined, label: LAB[yk] + ' against ' + LAB[xk] + ', ' + d.length + ' countries', curve, groups: $('sv').value === 'all' ? ['Other countries', 'South Asia'] : null, points: d.map(r => ({ x: r[xk], y: r[yk], name: r.country, group: r.south_asia, tag: r.south_asia })).sort((a, b) => (a.group || 0) - (b.group || 0)) });
+  $('fit').textContent = d.length + ' countries. ' + (quad ? 'Fitted curve is quadratic in log income.' : 'Bivariate slope ' + f.b[1].toFixed(2) + ' (robust standard error ' + f.se[1].toFixed(2) + ')' + (log ? ' per log point of income.' : '.')) + ' An association, not an effect.'; }
+['xv', 'yv', 'sv'].forEach(i => $(i).onchange = draw); draw();
+const T = { account_female_pct: 'Women with an account', lgc: 'Log income', 'I(lgc^2)': 'Log income squared', gap: 'Gender gap', '(Intercept)': 'Constant' };
+Charts.table($('reg'), ['Specification', 'Outcome', 'Term', 'Estimate', 'Std. error', '95% interval', 'N', 'R²'], Q.map(r => [r.model, r.outcome === 'gap' ? 'Gap' : 'Participation', T[r.term], r.estimate.toFixed(3), r.se_hc1.toFixed(3), r.ci_low.toFixed(3) + ' to ' + r.ci_high.toFixed(3), r.n, r.r2.toFixed(2)]), 'OLS, countries in 2021');
+Charts.table($('sens'), ['Specification, restricted sample', 'Term', 'Estimate', 'Std. error', '95% interval', 'N'], Z.map(r => [r.model, T[r.term], r.estimate.toFixed(3), r.se_hc1.toFixed(3), r.ci_low.toFixed(3) + ' to ' + r.ci_high.toFixed(3), r.n]), 'Excluding the Middle East, North Africa and South Asia');
+const w = c => W.filter(r => r.indicator === c).map(r => [r.year, r.value]);
+Charts.line($('ind'), { xd: [1990, 2025], yd: [0, 100], ylab: 'Percent of women aged 15 and over', label: 'Women in India: account ownership and labor force participation', series: [{ name: 'Has an account', points: w('FX.OWN.TOTL.FE.ZS') }, { name: 'In the labor force', points: w('SL.TLF.CACT.FE.ZS') }] });
+} catch (e) { Charts.fail(e); } })();
+</script>
+</body>
+</html>
