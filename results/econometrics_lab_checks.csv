@@ -1,0 +1,12 @@
+"demonstration","estimate","truth"
+"OLS, confounder omitted",1.695,1
+"OLS, confounder included",0.996,1
+"DiD, parallel trends hold",1.972,2
+"DiD, treated group trending up by 1",3.096,2
+"OLS with endogenous regressor (median)",1.639,1
+"IV, strong instrument (median)",1.004,1
+"IV, weak instrument (median)",1.212,1
+"Pooled OLS, correlated unit effects",0.043,1
+"Fixed effects (within)",1.004,1
+"Event study, k = -3 (no effect yet)",-0.024,0
+"Event study, k = 5 (dynamic effect)",2.44,2.4

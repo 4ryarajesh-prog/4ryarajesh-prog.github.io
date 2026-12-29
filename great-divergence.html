@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Great Divergence Observatory | Arya Rajesh</title>
+<meta name="description" content="Historical GDP per capita, population and life expectancy in India, China and Britain, from the Maddison Project Database 2020.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="sitenav" aria-label="Site"><a href="index.html">A. Rajesh / Field notes</a><div class="navlinks"><a href="research.html">Research</a><a href="data.html">Data</a><a href="library.html">Library</a><a href="lab.html">Models</a><a href="replication.html">Replication</a><a href="agenda.html">Agenda</a></div></nav>
+<nav class="subnav" aria-label="Research projects"><a href="great-divergence.html" aria-current="page">Great Divergence</a><a href="atlas.html">Banking Atlas</a><a href="women.html">Women and Agency</a><a href="colonial.html">Colonial Institutions</a><a href="econometrics.html">Econometrics Lab</a><a href="identification.html">Identification Lab</a><a href="findex.html">Findex Explorer</a><a href="india.html">Money in India</a></nav>
+<main id="main">
+<div class="labhead"><p class="small">Project 01 / Economic history</p><h1>The Great Divergence <em>Observatory.</em></h1><p class="intro">When did living standards in India and China fall behind Britain, and how much of the answer depends on the estimates? A comparison of income, population and life expectancy from 1600 to 2018.</p></div>
+<noscript><p class="note">The charts need JavaScript. Every dataset and result is also available as a CSV on the <a href="data.html">data page</a>.</p></noscript><p class="status done">Completed descriptive analysis</p>
+<div class="grid" aria-label="Headline estimates">
+<div class="stat"><b>75%</b><p>India's GDP per capita relative to Britain in 1600</p></div>
+<div class="stat"><b>31%</b><p>The same ratio in 1801, before most of British industrial growth</p></div>
+<div class="stat"><b>9%</b><p>The same ratio in 1950, shortly after independence</p></div>
+</div>
+<section class="panel" aria-labelledby="g1"><h3 id="g1">GDP per capita</h3>
+<div class="controls">
+<label>Measure<select id="measure"><option value="level">2011 international dollars, log scale</option><option value="lin">2011 international dollars, linear scale</option><option value="ratio">Britain = 100 in each year</option><option value="index">Each country = 100 in first year shown</option></select></label>
+<label>Period<select id="period"><option value="1600-2018">1600 to 2018</option><option value="1600-1870">1600 to 1870</option><option value="1870-1950">1870 to 1950</option><option value="1950-2018">1950 to 2018</option></select></label>
+</div>
+<div class="checks" role="group" aria-label="Countries"><label><input type="checkbox" value="India" checked> India</label><label><input type="checkbox" value="China" checked> China</label><label><input type="checkbox" value="United Kingdom" checked> Britain</label></div>
+<figure><div id="gdp"></div><figcaption>Dots mark isolated benchmark estimates; lines join them and are not data. Before 1700 the British series covers England. Source: Maddison Project Database 2020.</figcaption></figure>
+<div class="buttons"><button id="dl">Download this view (CSV)</button></div></section>
+<section class="panel" aria-labelledby="g2"><h3 id="g2">Population</h3><figure><div id="pop"></div><figcaption>Millions, log scale. The Indian series covers undivided India until 1946. The 17 percent fall in 1947 is Partition, not a demographic event. The British series falls in 1921 with the separation of the Irish Free State.</figcaption></figure></section>
+<section class="panel" aria-labelledby="g3"><h3 id="g3">Life expectancy at birth</h3><figure><div id="life"></div><figcaption>Years. Before 1950: Clio Infra (Zijdeman and Ribeira da Silva 2015). From 1950: UN Population Division 2019. Both as compiled by Our World in Data. China has no estimate before 1930 in this source.</figcaption></figure></section>
+<div class="sectionhead"><h2>Benchmarks</h2><span class="small">Computed in R</span></div>
+<div id="bench"></div><div id="growth"></div>
+<p class="muted">China has no 1801 estimate, so its 1800 value is used in that row.</p>
+<div class="sectionhead"><h2>Reading the evidence</h2><span class="small">Interpretation</span></div>
+<div class="grid"><div><h4>What the series shows</h4><p>In these estimates the gap with Britain opens well before the nineteenth century. India's ratio falls from 75 percent in 1600 to 48 percent in 1700 and 31 percent in 1801. Britain's growth accounts for most of that change: Indian income declines slowly while British income doubles.</p></div>
+<div><h4>What it cannot settle</h4><p>Pomeranz (2000) dates the divergence to around 1800 and compares advanced regions, not whole countries. National averages cannot test that claim. Parthasarathi (1998) argues that South Indian grain wages were comparable to British ones in the eighteenth century, which the India series here does not reflect.</p></div></div>
+<div class="sectionhead"><h2>Method, provenance, limitations</h2><span class="small">Documentation</span></div>
+<details open><summary>Method</summary><p>Values are read directly from the database. Nothing is interpolated or smoothed. Ratios are computed only in years when both countries have an estimate. Growth rates are compound annual rates between benchmark years.</p></details>
+<details><summary>Data provenance</summary><p>Maddison Project Database, version 2020 (Bolt and van Zanden 2020), licensed CC BY 4.0. The file was extracted from the public copy maintained by Our World in Data at a fixed commit. The underlying estimates are Broadberry, Custodis and Gupta (2015) for India before 1871; Broadberry, Guan and Li (2018) and Xu and co-authors for China; and Broadberry and co-authors (2015) for Britain. Full records: <a href="data/PROVENANCE.md">provenance file</a>.</p></details>
+<details><summary>Limitations</summary><ul><li>Early Indian estimates rest on a handful of benchmarks: 1600, 1650, 1700, 1750 and 1801. Confidence intervals are not published with the database, so none are shown.</li><li>International dollars at 2011 prices project modern relative prices back four centuries. Deaton and Heston (2010) explain why such comparisons are fragile.</li><li>Borders change. See the notes on Partition and Ireland above.</li><li>A newer release exists (Bolt and van Zanden, 2023 update, published 2024). It has not been used here because the file could not be retrieved and verified at the time of building. Re-running the script on it is the first planned extension.</li><li>GDP per capita is not welfare. Real wages, heights and famine mortality are not covered.</li></ul></details>
+<details><summary>Reproduce</summary><p><a href="scripts/01-great-divergence.R" download>R script</a> · <a href="data/maddison_2020_ind_chn_gbr.csv" download>Income and population data</a> · <a href="data/life_expectancy_ind_chn_gbr.csv" download>Life expectancy data</a> · <a href="results/divergence_benchmarks.csv" download>Benchmarks</a> · <a href="results/divergence_growth.csv" download>Growth rates</a></p></details>
+</main>
+<footer>Arya Rajesh · Research portfolio · Status labels: completed descriptive analysis, simulation, proposal, resource</footer>
+<script src="assets/charts.js"></script>
+<script>
+(async () => { try {
+const $ = id => document.getElementById(id), [M, L, B, G] = await Promise.all(['data/maddison_2020_ind_chn_gbr.csv', 'data/life_expectancy_ind_chn_gbr.csv', 'results/divergence_benchmarks.csv', 'results/divergence_growth.csv'].map(Charts.load));
+const CN = ['India', 'China', 'United Kingdom'], COL = { India: 'var(--s1)', China: 'var(--s2)', 'United Kingdom': 'var(--s3)' }, nm = c => c === 'United Kingdom' ? 'Britain' : c;
+const uk = new Map(M.filter(r => r.country === 'United Kingdom').map(r => [r.year, r.gdp_per_capita_2011usd]));
+let view = [];
+function draw() {
+  const mode = $('measure').value, [a, b] = $('period').value.split('-').map(Number), on = [...document.querySelectorAll('.checks input:checked')].map(i => i.value);
+  const series = CN.filter(c => on.includes(c)).map(c => { let p = M.filter(r => r.country === c && r.year >= a && r.year <= b && r.gdp_per_capita_2011usd != null).map(r => [r.year, r.gdp_per_capita_2011usd]);
+    if (mode === 'ratio') p = p.filter(q => uk.get(q[0])).map(q => [q[0], 100 * q[1] / uk.get(q[0])]);
+    if (mode === 'index' && p.length) { const z = p[0][1]; p = p.map(q => [q[0], 100 * q[1] / z]); }
+    return { name: nm(c), color: COL[c], points: p }; });
+  view = series.flatMap(s => s.points.map(p => [s.name, p[0], +p[1].toFixed(2)]));
+  Charts.line($('gdp'), { series, xd: [a, b], log: mode === 'level', ylab: { level: 'GDP per capita, 2011 int. $', lin: 'GDP per capita, 2011 int. $', ratio: 'Percent of British level', index: 'Index, first year shown = 100' }[mode], label: 'GDP per capita in India, China and Britain. Use left and right arrow keys to read values.', breaks: [{ x: 1757, text: '1757 Plassey' }, { x: 1858, text: '1858 Crown rule' }, { x: 1947, text: '1947 Independence' }] });
+}
+['measure', 'period'].forEach(i => $(i).onchange = draw); document.querySelectorAll('.checks input').forEach(i => i.onchange = draw); draw();
+$('dl').onclick = () => Charts.save('great-divergence-view.csv', ['country', 'year', $('measure').value], view);
+Charts.line($('pop'), { log: true, xd: [1820, 2018], ylab: 'Population, millions', label: 'Population of India, China and Britain from 1820 to 2018', series: CN.map(c => ({ name: nm(c), color: COL[c], cuts: c === 'India' ? [1947] : c === 'China' ? [] : [1921], points: M.filter(r => r.country === c && r.population && r.year >= 1820).map(r => [r.year, r.population / 1e6]) })), breaks: [{ x: 1921, text: '1921 Irish separation' }, { x: 1947, text: '1947 Partition' }] });
+Charts.line($('life'), { xd: [1800, 2019], yd: [0, 90], ylab: 'Life expectancy at birth, years', label: 'Life expectancy in India, China and Britain from 1800 to 2019', series: CN.map(c => ({ name: nm(c), color: COL[c], points: L.filter(r => r.country === c && r.year >= 1800).map(r => [r.year, r.life_expectancy]) })), breaks: [{ x: 1950, text: '1950 source changes' }] });
+Charts.table($('bench'), ['Year', 'India', 'China', 'Britain', 'India / Britain (%)', 'China / Britain (%)'], B.map(r => [r.year, r.india.toLocaleString(), r.china.toLocaleString(), r.uk.toLocaleString(), r.india_uk_pct.toFixed(1), r.china_uk_pct.toFixed(1)]), 'GDP per capita, 2011 international dollars');
+Charts.table($('growth'), ['Period', 'India', 'China', 'Britain'], G.map(r => [r.from + ' to ' + r.to, r.india.toFixed(2), r.china.toFixed(2), r.uk.toFixed(2)]), 'Growth of GDP per capita, percent a year');
+} catch (e) { Charts.fail(e); } })();
+</script>
+</body>
+</html>

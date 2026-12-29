@@ -1,0 +1,36 @@
+region,state,branches_1969,branches_2000,branches_2001,pop_per_branch_1969_thousand,pop_per_branch_2000_thousand,pop_per_branch_2001_thousand
+Northern,Chandigarh,20,166,169,7,5,5
+Northern,Delhi,274,1405,1422,10,10,10
+Northern,Haryana,172,1501,1509,56,13,13
+Northern,Himachal Pradesh,42,778,779,80,9,9
+Northern,Jammu & Kashmir,35,813,815,124,12,12
+Northern,Punjab,346,2513,2527,38,9,9
+Northern,Rajasthan,364,3299,3304,68,16,17
+North-Eastern,Arunachal Pradesh,,68,68,,18,18
+North-Eastern,Assam,74,1231,1231,193,21,22
+North-Eastern,Manipur,2,81,81,510,31,32
+North-Eastern,Meghalaya,7,179,179,137,14,14
+North-Eastern,Mizoram,,78,78,,12,13
+North-Eastern,Nagaland,2,70,70,250,24,25
+North-Eastern,Tripura,5,178,178,300,21,22
+Eastern,Andaman & Nicobar Islands,1,31,31,82,13,13
+Eastern,Bihar,273,3550,3549,200,20,21
+Eastern,Jharkhand,,1442,1446,,,
+Eastern,Orissa,100,2219,2218,211,16,16
+Eastern,Sikkim,,46,47,,12,12
+Eastern,West Bengal,504,4399,4405,85,18,18
+Central,Chhattisgarh,,1040,1043,,,
+Central,Madhya Pradesh,343,3434,3440,116,18,18
+Central,Uttar Pradesh,747,8041,8060,114,19,20
+Central,Uttaranchal,,830,832,,,
+Western,Dadra & Nagar Haveli,,11,11,,17,18
+Western,Daman & Diu,,15,15,,9,10
+Western,Goa,85,318,324,8,5,5
+Western,Gujarat,752,3647,3671,34,13,13
+Western,Maharashtra,1118,6244,6278,43,15,15
+Southern,Andhra Pradesh,567,5117,5142,74,15,15
+Southern,Karnataka,756,4710,4733,37,11,11
+Southern,Kerala,601,3258,3290,34,10,10
+Southern,Lakshadweep,,9,9,,8,8
+Southern,Pondicherry,12,84,84,31,13,14
+Southern,Tamil Nadu,1060,4751,4762,37,13,13

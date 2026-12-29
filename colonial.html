@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colonial Institutions Project | Arya Rajesh</title>
+<meta name="description" content="A reproducible research framework for colonial land tenure and persistent inequality in India, with a simulation of spatial false positives.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="sitenav" aria-label="Site"><a href="index.html">A. Rajesh / Field notes</a><div class="navlinks"><a href="research.html">Research</a><a href="data.html">Data</a><a href="library.html">Library</a><a href="lab.html">Models</a><a href="replication.html">Replication</a><a href="agenda.html">Agenda</a></div></nav>
+<nav class="subnav" aria-label="Research projects"><a href="great-divergence.html">Great Divergence</a><a href="atlas.html">Banking Atlas</a><a href="women.html">Women and Agency</a><a href="colonial.html" aria-current="page">Colonial Institutions</a><a href="econometrics.html">Econometrics Lab</a><a href="identification.html">Identification Lab</a><a href="findex.html">Findex Explorer</a><a href="india.html">Money in India</a></nav>
+<main id="main">
+<div class="labhead"><p class="small">Project 04 / Political economy</p><h1>Land, revenue and <em>persistence.</em></h1><p class="intro">Do colonial land revenue systems still shape inequality in India? This page sets out how I would try to find out, and what would have to be true for the answer to be believed. No historical result is reported here.</p></div>
+<p class="status prop">Research proposal</p>
+<section class="panel"><h3>Question and hypotheses</h3>
+<p>British administrators settled land revenue with landlords in some districts, with individual cultivators in others, and with village bodies elsewhere. Banerjee and Iyer (2005) find that districts under landlord systems have lower agricultural investment and productivity after independence. This project asks whether the same assignment is associated with inequality in landholding and in access to credit today.</p>
+<ul><li><b>H1.</b> Landholding is more unequal in former landlord districts.</li><li><b>H2.</b> Formal rural credit per person is lower in those districts, conditional on geography.</li><li><b>H3.</b> Any difference is smaller where land reform was more extensive.</li></ul>
+<p>A null result on any of the three would be reported in the same way as a positive one.</p></section>
+<div class="sectionhead"><h2>Measurement</h2><span class="small">Tenure and outcomes</span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Tenure systems"><table><caption>Tenure systems, broad definitions</caption><thead><tr><th scope="col">System</th><th scope="col">Revenue liability</th><th scope="col">Main areas</th><th scope="col">Coding issue</th></tr></thead><tbody>
+<tr><td>Landlord (zamindari, malguzari)</td><td>Landlord pays for an estate</td><td>Bengal, Bihar, Orissa, Central Provinces, parts of Madras</td><td>Permanent and temporary settlements differ</td></tr>
+<tr><td>Individual (raiyatwari)</td><td>Cultivator pays directly</td><td>Most of Madras and Bombay, Assam</td><td>Large holders could still sublet</td></tr>
+<tr><td>Village (mahalwari)</td><td>Village body jointly liable</td><td>North-Western Provinces, Punjab</td><td>Awadh was settled with taluqdars after 1857</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Data plan" style="margin-top:20px"><table><caption>Data acquisition plan. Nothing in this table has been collected yet.</caption><thead><tr><th scope="col">Variable</th><th scope="col">Candidate source</th><th scope="col">Unit</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><td>Share of district under landlord tenure</td><td>Banerjee and Iyer (2005) replication files; settlement reports</td><td>1991 district</td><td>Not acquired</td></tr>
+<tr><td>Date of British annexation</td><td>Banerjee and Iyer (2005); Iyer (2010)</td><td>District</td><td>Not acquired</td></tr>
+<tr><td>Landholding distribution</td><td>Agricultural Census of India</td><td>District</td><td>Not acquired</td></tr>
+<tr><td>Rural credit and branches</td><td>RBI Basic Statistical Returns</td><td>District</td><td>Not acquired</td></tr>
+<tr><td>Rainfall, soil, elevation, coast</td><td>To be selected and documented</td><td>District</td><td>Not acquired</td></tr></tbody></table></div>
+<p><a href="data/colonial_schema.csv" download>Download the proposed district schema (CSV)</a></p>
+<div class="sectionhead"><h2>Design</h2><span class="small">Specification written before data</span></div>
+<pre>y_d = b * Landlord_d + X_d'g + region_r + f(lat_d, lon_d) + e_d
+
+Landlord_d   share of district d under landlord settlement (0 to 1)
+X_d          geography fixed before colonial rule
+f(.)         smooth function of location
+e_d          allowed to be spatially correlated (Conley 1999)</pre>
+<div class="grid"><div><h4>Threats to identification</h4><ul><li>Assignment was not random. Date of annexation, revenue needs and existing elites all mattered.</li><li>Neighboring districts resemble one another, so 150 districts are not 150 independent observations.</li><li>District borders have changed repeatedly since 1951.</li><li>Later land reform is an outcome of politics that tenure itself may have shaped. Controlling for it can bias the estimate.</li></ul></div>
+<div><h4>Planned tests</h4><ul><li>Balance on pre-colonial geography</li><li>Comparison of neighboring districts across settlement borders, in the spirit of Dell (2010)</li><li>Date of annexation as an instrument, following Banerjee and Iyer, with a discussion of exclusion</li><li>Conley errors at several cutoffs, and placebo treatments with matched spatial structure, following Conley and Kelly (2025)</li></ul></div></div>
+<div class="sectionhead"><h2>Why the spatial problem comes first</h2><span class="small">Simulation</span></div><p class="status sim">Simulation, not evidence</p>
+<section class="panel" aria-labelledby="c1"><h3 id="c1">How often would I find persistence that is not there?</h3>
+<p>Each run invents 100 districts, then draws a landlord indicator and a modern outcome that have <b>no relationship at all</b>. Both vary smoothly over space, as real geography does. The regression then tests for a link at the 5 percent level.</p>
+<div class="controls"><label>Spatial correlation range <output id="ro"></output><input id="rg" type="range" min="0" max="0.6" step="0.05" value="0.2"></label><label>Random seed <output id="so"></output><input id="sd" type="range" min="1" max="50" step="1" value="1"></label></div>
+<p id="res" aria-live="polite" class="note"></p>
+<figure><div id="map"></div><figcaption>One simulated map. Dots are districts, filled by treatment, with size showing the outcome. Clusters appear even though treatment has no effect.</figcaption></figure></section>
+<div id="mc"></div>
+<p>The table comes from the R script, with 150 districts and 400 repetitions for each row. Even Conley errors over-reject when correlation reaches far across the map. That is a reason to plan on placebo tests from the start.</p>
+<div class="sectionhead"><h2>Workflow and limits</h2><span class="small">Documentation</span></div>
+<details open><summary>Decision rules</summary><ol><li>Reproduce the published Banerjee and Iyer estimates first. Stop if they cannot be matched.</li><li>Freeze this specification, with a date, before merging any new outcome.</li><li>Report every specification that is run.</li><li>Seek faculty comments before interpreting coefficients.</li></ol></details>
+<details><summary>Limitations of the simulation</summary><p>Districts are random points on a square, and the correlation function is exponential. Real districts have shapes, coasts and administrative regions. The rejection rates illustrate the problem and are not estimates for India.</p></details>
+<details><summary>Reproduce</summary><p><a href="scripts/04-colonial-framework.R" download>Monte Carlo in R</a> · <a href="results/colonial_false_positive_rates.csv" download>Rejection rates</a> · <a href="data/colonial_schema.csv" download>District schema</a></p></details>
+</main>
+<footer>Arya Rajesh · Research portfolio · Status labels: completed descriptive analysis, simulation, proposal, resource</footer>
+<script src="assets/charts.js"></script>
+<script src="assets/econ.js"></script>
+<script>
+const $ = id => document.getElementById(id); let timer;
+function run() { const range = +$('rg').value, seed = +$('sd').value, p = Econ.placebo({ range, seed, n: 100, reps: 300 });
+  $('res').innerHTML = 'A true effect of zero is declared statistically significant in <b>' + (100 * p.rate).toFixed(0) + ' percent</b> of ' + p.used + ' simulated samples. A valid test would do so in about 5 percent.';
+  const y = p.last.y, lo = Math.min(...y), hi = Math.max(...y);
+  Charts.scatter($('map'), { xlab: 'East-west position', ylab: 'North-south position', label: 'Simulated map of 100 districts', groups: ['No landlord tenure (simulated)', 'Landlord tenure (simulated)'], points: p.xy.map((q, i) => ({ x: q[0], y: q[1], group: p.last.t[i], r: 3 + 8 * (y[i] - lo) / (hi - lo), name: 'Simulated district ' + (i + 1) })) }); }
+const go = () => { $('ro').textContent = (+$('rg').value).toFixed(2); $('so').textContent = $('sd').value; clearTimeout(timer); timer = setTimeout(run, 60); };
+$('rg').oninput = go; $('sd').oninput = go; go();
+Charts.load('results/colonial_false_positive_rates.csv').then(R => Charts.table($('mc'), ['Correlation range', 'Robust errors', 'Conley errors', 'Robust with location trend'], R.map(r => [r.spatial_range.toFixed(2), (100 * r.reject_robust).toFixed(1) + '%', (100 * r.reject_conley).toFixed(1) + '%', (100 * r.reject_trend_surface).toFixed(1) + '%']), 'Share of simulated samples rejecting a true null at the 5 percent level')).catch(Charts.fail);
+</script>
+</body>
+</html>

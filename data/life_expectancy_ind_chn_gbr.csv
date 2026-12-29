@@ -1,0 +1,395 @@
+country,year,life_expectancy
+China,1930,32.0
+China,1934,34.0
+China,1936,35.0
+China,1942,37.0
+China,1949,41.0
+China,1950,42.97
+China,1951,43.264
+China,1952,43.772
+China,1953,44.123
+China,1954,44.315
+China,1955,44.356
+China,1956,44.268
+China,1957,44.082
+China,1958,43.858
+China,1959,43.7
+China,1960,43.725
+China,1961,44.051
+China,1962,44.783
+China,1963,45.972
+China,1964,47.592
+China,1965,49.549
+China,1966,51.696
+China,1967,53.847
+China,1968,55.843
+China,1969,57.603
+China,1970,59.085
+China,1971,60.303
+China,1972,61.344
+China,1973,62.281
+China,1974,63.134
+China,1975,63.915
+China,1976,64.631
+China,1977,65.278
+China,1978,65.857
+China,1979,66.377
+China,1980,66.844
+China,1981,67.26
+China,1982,67.627
+China,1983,67.949
+China,1984,68.231
+China,1985,68.473
+China,1986,68.673
+China,1987,68.831
+China,1988,68.954
+China,1989,69.054
+China,1990,69.145
+China,1991,69.242
+China,1992,69.355
+China,1993,69.496
+China,1994,69.67
+China,1995,69.885
+China,1996,70.14
+China,1997,70.428
+China,1998,70.737
+China,1999,71.063
+China,2000,71.397
+China,2001,71.732
+China,2002,72.061
+China,2003,72.381
+China,2004,72.689
+China,2005,72.985
+China,2006,73.271
+China,2007,73.553
+China,2008,73.835
+China,2009,74.119
+China,2010,74.409
+China,2011,74.708
+China,2012,75.013
+China,2013,75.321
+China,2014,75.629
+China,2015,75.928
+China,2016,76.21
+China,2017,76.47
+China,2018,76.704
+China,2019,76.912
+India,1881,25.4424
+India,1891,24.266399
+India,1901,23.4856
+India,1905,23.98
+India,1911,23.1464
+India,1915,24.02
+India,1921,24.8584
+India,1925,27.610001
+India,1931,29.3144
+India,1935,30.950001
+India,1941,32.5928
+India,1950,35.812
+India,1951,36.103
+India,1952,36.687
+India,1953,37.272
+India,1954,37.859
+India,1955,38.448
+India,1956,39.038
+India,1957,39.63
+India,1958,40.225
+India,1959,40.822
+India,1960,41.422
+India,1961,42.027
+India,1962,42.637
+India,1963,43.252
+India,1964,43.873
+India,1965,44.5
+India,1966,45.136
+India,1967,45.779
+India,1968,46.428
+India,1969,47.081
+India,1970,47.737
+India,1971,48.398
+India,1972,49.061
+India,1973,49.722
+India,1974,50.374
+India,1975,51.012
+India,1976,51.63
+India,1977,52.222
+India,1978,52.786
+India,1979,53.319
+India,1980,53.814
+India,1981,54.268
+India,1982,54.686
+India,1983,55.074
+India,1984,55.441
+India,1985,55.801
+India,1986,56.169
+India,1987,56.553
+India,1988,56.963
+India,1989,57.4
+India,1990,57.865
+India,1991,58.353
+India,1992,58.851
+India,1993,59.349
+India,1994,59.84
+India,1995,60.32
+India,1996,60.783
+India,1997,61.233
+India,1998,61.669
+India,1999,62.093
+India,2000,62.505
+India,2001,62.907
+India,2002,63.304
+India,2003,63.699
+India,2004,64.095
+India,2005,64.5
+India,2006,64.918
+India,2007,65.35
+India,2008,65.794
+India,2009,66.244
+India,2010,66.693
+India,2011,67.13
+India,2012,67.545
+India,2013,67.931
+India,2014,68.286
+India,2015,68.607
+India,2016,68.897
+India,2017,69.165
+India,2018,69.416
+India,2019,69.656
+United Kingdom,1543,33.939999
+United Kingdom,1548,38.82
+United Kingdom,1553,39.59
+United Kingdom,1558,22.379999
+United Kingdom,1563,36.66
+United Kingdom,1568,39.669998
+United Kingdom,1573,41.060001
+United Kingdom,1578,41.560001
+United Kingdom,1583,42.700001
+United Kingdom,1588,37.049999
+United Kingdom,1593,38.049999
+United Kingdom,1598,37.82
+United Kingdom,1603,38.529999
+United Kingdom,1608,39.59
+United Kingdom,1613,36.790001
+United Kingdom,1618,40.310001
+United Kingdom,1623,33.389999
+United Kingdom,1628,39.689999
+United Kingdom,1633,39.720001
+United Kingdom,1638,34.029999
+United Kingdom,1643,36.32
+United Kingdom,1648,39.740002
+United Kingdom,1653,39.139999
+United Kingdom,1658,33.040001
+United Kingdom,1663,33.27
+United Kingdom,1668,32.48
+United Kingdom,1673,37.41
+United Kingdom,1678,32.400002
+United Kingdom,1683,31.27
+United Kingdom,1688,35.93
+United Kingdom,1693,36.349998
+United Kingdom,1698,38.060001
+United Kingdom,1703,38.470001
+United Kingdom,1708,38.5
+United Kingdom,1713,36.889999
+United Kingdom,1718,35.75
+United Kingdom,1723,35.490002
+United Kingdom,1728,25.34
+United Kingdom,1733,36.34
+United Kingdom,1738,35.259998
+United Kingdom,1743,34.27
+United Kingdom,1748,36.470001
+United Kingdom,1753,39.77
+United Kingdom,1758,38.119999
+United Kingdom,1763,35.369999
+United Kingdom,1768,36.189999
+United Kingdom,1773,39.09
+United Kingdom,1778,37.740002
+United Kingdom,1783,35.810001
+United Kingdom,1788,38.970001
+United Kingdom,1793,37.919998
+United Kingdom,1798,38.93
+United Kingdom,1803,40.02
+United Kingdom,1808,40.580002
+United Kingdom,1813,41.25
+United Kingdom,1818,40.84
+United Kingdom,1823,40.470001
+United Kingdom,1828,41.43
+United Kingdom,1833,40.889999
+United Kingdom,1838,40.560001
+United Kingdom,1842,40.994999
+United Kingdom,1843,41.560001
+United Kingdom,1844,41.240002
+United Kingdom,1845,42.169998
+United Kingdom,1846,40.150002
+United Kingdom,1847,38.514999
+United Kingdom,1848,39.889999
+United Kingdom,1849,37.68
+United Kingdom,1850,42.77
+United Kingdom,1851,40.950001
+United Kingdom,1852,40.41
+United Kingdom,1853,39.985001
+United Kingdom,1854,39.48
+United Kingdom,1855,40.740002
+United Kingdom,1856,42.470001
+United Kingdom,1857,40.924999
+United Kingdom,1858,39.544998
+United Kingdom,1859,40.404999
+United Kingdom,1860,41.945
+United Kingdom,1861,41.619999
+United Kingdom,1862,42.130001
+United Kingdom,1863,40.369999
+United Kingdom,1864,39.584999
+United Kingdom,1865,39.75
+United Kingdom,1866,40.084999
+United Kingdom,1867,41.994999
+United Kingdom,1868,41.700001
+United Kingdom,1869,41.34
+United Kingdom,1870,40.605
+United Kingdom,1871,41.134998
+United Kingdom,1872,42.720001
+United Kingdom,1873,43.290001
+United Kingdom,1874,42.105
+United Kingdom,1875,41.450001
+United Kingdom,1876,42.665001
+United Kingdom,1877,43.689999
+United Kingdom,1878,42.040001
+United Kingdom,1879,43.505001
+United Kingdom,1880,42.974998
+United Kingdom,1881,45.055
+United Kingdom,1882,43.985001
+United Kingdom,1883,44.014999
+United Kingdom,1884,43.634998
+United Kingdom,1885,44.57
+United Kingdom,1886,44.584999
+United Kingdom,1887,45.080002
+United Kingdom,1888,46.279999
+United Kingdom,1889,45.93
+United Kingdom,1890,44.119999
+United Kingdom,1891,44.43
+United Kingdom,1892,45.59
+United Kingdom,1893,44.68
+United Kingdom,1894,48.275002
+United Kingdom,1895,45.41
+United Kingdom,1896,47.07
+United Kingdom,1897,46.445
+United Kingdom,1898,46.139999
+United Kingdom,1899,45.244999
+United Kingdom,1900,45.619999
+United Kingdom,1901,46.93
+United Kingdom,1902,48.355
+United Kingdom,1903,49.540001
+United Kingdom,1904,48.145
+United Kingdom,1905,49.919998
+United Kingdom,1906,49.595001
+United Kingdom,1907,50.564999
+United Kingdom,1908,51.02
+United Kingdom,1909,51.669998
+United Kingdom,1910,53.255001
+United Kingdom,1911,51.224998
+United Kingdom,1912,54.310001
+United Kingdom,1913,53.355
+United Kingdom,1914,53.209999
+United Kingdom,1915,51.205002
+United Kingdom,1916,54.240002
+United Kingdom,1917,54.154999
+United Kingdom,1918,47.275002
+United Kingdom,1919,54.310001
+United Kingdom,1920,57.255001
+United Kingdom,1921,58.084999
+United Kingdom,1922,57.029999
+United Kingdom,1923,59.310001
+United Kingdom,1924,58.080002
+United Kingdom,1925,58.43
+United Kingdom,1926,59.57
+United Kingdom,1927,58.959999
+United Kingdom,1928,59.919998
+United Kingdom,1929,57.630001
+United Kingdom,1930,60.779999
+United Kingdom,1931,60.009998
+United Kingdom,1932,60.529999
+United Kingdom,1933,60.580002
+United Kingdom,1934,61.310001
+United Kingdom,1935,61.959999
+United Kingdom,1936,61.759998
+United Kingdom,1937,61.799999
+United Kingdom,1938,63.209999
+United Kingdom,1939,63.610001
+United Kingdom,1940,60.880001
+United Kingdom,1941,61.349998
+United Kingdom,1942,63.990002
+United Kingdom,1943,64.010002
+United Kingdom,1944,64.809998
+United Kingdom,1945,65.75
+United Kingdom,1946,66.339996
+United Kingdom,1947,66.309998
+United Kingdom,1948,68.389999
+United Kingdom,1949,68.110001
+United Kingdom,1950,68.708
+United Kingdom,1951,68.903
+United Kingdom,1952,69.271
+United Kingdom,1953,69.599
+United Kingdom,1954,69.887
+United Kingdom,1955,70.135
+United Kingdom,1956,70.345
+United Kingdom,1957,70.517
+United Kingdom,1958,70.658
+United Kingdom,1959,70.773
+United Kingdom,1960,70.87
+United Kingdom,1961,70.958
+United Kingdom,1962,71.047
+United Kingdom,1963,71.144
+United Kingdom,1964,71.253
+United Kingdom,1965,71.372
+United Kingdom,1966,71.497
+United Kingdom,1967,71.62
+United Kingdom,1968,71.735
+United Kingdom,1969,71.844
+United Kingdom,1970,71.948
+United Kingdom,1971,72.051
+United Kingdom,1972,72.159
+United Kingdom,1973,72.278
+United Kingdom,1974,72.41
+United Kingdom,1975,72.561
+United Kingdom,1976,72.733
+United Kingdom,1977,72.926
+United Kingdom,1978,73.135
+United Kingdom,1979,73.359
+United Kingdom,1980,73.59
+United Kingdom,1981,73.821
+United Kingdom,1982,74.047
+United Kingdom,1983,74.264
+United Kingdom,1984,74.471
+United Kingdom,1985,74.669
+United Kingdom,1986,74.863
+United Kingdom,1987,75.06
+United Kingdom,1988,75.264
+United Kingdom,1989,75.474
+United Kingdom,1990,75.689
+United Kingdom,1991,75.903
+United Kingdom,1992,76.111
+United Kingdom,1993,76.311
+United Kingdom,1994,76.504
+United Kingdom,1995,76.694
+United Kingdom,1996,76.886
+United Kingdom,1997,77.086
+United Kingdom,1998,77.298
+United Kingdom,1999,77.522
+United Kingdom,2000,77.761
+United Kingdom,2001,78.011
+United Kingdom,2002,78.268
+United Kingdom,2003,78.529
+United Kingdom,2004,78.79
+United Kingdom,2005,79.052
+United Kingdom,2006,79.316
+United Kingdom,2007,79.584
+United Kingdom,2008,79.85
+United Kingdom,2009,80.11
+United Kingdom,2010,80.352
+United Kingdom,2011,80.564
+United Kingdom,2012,80.739
+United Kingdom,2013,80.876
+United Kingdom,2014,80.978
+United Kingdom,2015,81.052
+United Kingdom,2016,81.111
+United Kingdom,2017,81.168
+United Kingdom,2018,81.236
+United Kingdom,2019,81.321
