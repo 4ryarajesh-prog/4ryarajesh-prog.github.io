@@ -101,7 +101,7 @@ with sync_playwright() as pw:
         for i in pg.evaluate("[...document.querySelectorAll('main input[type=range]')].map(s=>s.id)"):
             for e in ('min', 'max'): pg.evaluate("([i,e])=>{const x=document.getElementById(i);x.value=x[e];x.dispatchEvent(new Event('input',{bubbles:true}))}", [i, e]); pg.wait_for_timeout(90)
         check(p + ': survives every option and slider extreme', not err and 'NaN' not in H('main'), err or ''); err.clear()
-    pg.goto(base + 'research.html?status=prop'); check('project filter from URL', pg.locator('.card:visible').count() == 5)
+    pg.goto(base + 'research.html?status=prop'); check('project filter from URL', pg.locator('.card:visible').count() == 6)
     pg.select_option('#fs', ''); pg.select_option('#ft', 'gender'); check('project filter by theme', pg.locator('.card:visible').count() == 7, pg.locator('.card:visible').count())
     pg.goto(base + 'library.html'); pg.fill('#q', 'iyer'); check('bibliography search', pg.locator('.bib[data-t]:visible').count() == 2, pg.locator('.bib[data-t]:visible').count())
     pg.goto(base + 'atlas.html'); pg.wait_for_timeout(300); a = H('#tiles'); pg.click('#y01'); check('state map toggles year', a != H('#tiles') and pg.locator('.tile').count() == 35)
